@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Faint — Modest never meant invisible.</title>
+  <meta name="description" content="Faint — elegant, modest women's clothing. Launching August 1st. Join the list for early access." />
+  <meta property="og:title" content="Faint — Modest never meant invisible." />
+  <meta property="og:description" content="Elegant, modest women's clothing. Launching August 1st." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Jost:wght@300;400&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --ivory: #F9F7F4;
+      --warm-white: #FDFCFB;
+      --ash: #C8C4BC;
+      --stone: #9A9590;
+      --charcoal: #2C2C2A;
+      --ink: #1A1A18;
+      --accent: #B8A99A;
+      --font-display: 'Cormorant Garamond', Georgia, serif;
+      --font-body: 'Jost', system-ui, sans-serif;
+    }
+
+    html, body {
+      height: 100%;
+      background-color: var(--warm-white);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-weight: 300;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page {
+      min-height: 100vh;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      grid-template-columns: 1fr;
+    }
+
+    /* NAV */
+    nav {
+      padding: 2rem 3rem;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      border-bottom: 0.5px solid var(--ash);
+    }
+
+    .logo-svg {
+      height: 36px;
+      width: auto;
+    }
+
+    /* MAIN */
+    main {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4rem 2rem;
+    }
+
+    .center {
+      max-width: 560px;
+      width: 100%;
+      text-align: center;
+    }
+
+    .eyebrow {
+      font-family: var(--font-body);
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--stone);
+      margin-bottom: 2rem;
+    }
+
+    .divider-line {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .divider-line::before,
+    .divider-line::after {
+      content: '';
+      flex: 1;
+      height: 0.5px;
+      background: var(--ash);
+    }
+
+    .divider-dot {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .headline {
+      font-family: var(--font-display);
+      font-size: clamp(38px, 7vw, 64px);
+      font-weight: 300;
+      font-style: italic;
+      line-height: 1.1;
+      color: var(--ink);
+      margin-bottom: 1.5rem;
+      letter-spacing: -0.01em;
+    }
+
+    .subline {
+      font-family: var(--font-display);
+      font-size: clamp(16px, 2.5vw, 20px);
+      font-weight: 300;
+      color: var(--stone);
+      line-height: 1.6;
+      margin-bottom: 3rem;
+      letter-spacing: 0.02em;
+    }
+
+    /* COUNTDOWN */
+    .countdown {
+      display: flex;
+      justify-content: center;
+      gap: 2.5rem;
+      margin-bottom: 3.5rem;
+    }
+
+    .countdown-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .countdown-number {
+      font-family: var(--font-display);
+      font-size: clamp(32px, 5vw, 48px);
+      font-weight: 300;
+      color: var(--ink);
+      line-height: 1;
+      min-width: 2ch;
+      text-align: center;
+    }
+
+    .countdown-label {
+      font-size: 10px;
+      font-weight: 400;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--stone);
+    }
+
+    .countdown-sep {
+      font-family: var(--font-display);
+      font-size: 36px;
+      font-weight: 300;
+      color: var(--ash);
+      line-height: 1;
+      padding-top: 4px;
+    }
+
+    /* FORM */
+    .form-label {
+      font-size: 12px;
+      font-weight: 400;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--stone);
+      margin-bottom: 1rem;
+      display: block;
+    }
+
+    .form-row {
+      display: flex;
+      gap: 0;
+      max-width: 420px;
+      margin: 0 auto 1rem;
+      border: 0.5px solid var(--ash);
+      background: var(--warm-white);
+      transition: border-color 0.2s;
+    }
+
+    .form-row:focus-within {
+      border-color: var(--charcoal);
+    }
+
+    .form-row input[type="email"] {
+      flex: 1;
+      padding: 0.85rem 1.25rem;
+      border: none;
+      background: transparent;
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 300;
+      color: var(--ink);
+      outline: none;
+      letter-spacing: 0.02em;
+    }
+
+    .form-row input[type="email"]::placeholder {
+      color: var(--stone);
+    }
+
+    .form-row button {
+      padding: 0.85rem 1.5rem;
+      background: var(--ink);
+      color: var(--warm-white);
+      border: none;
+      font-family: var(--font-body);
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.2s;
+      white-space: nowrap;
+    }
+
+    .form-row button:hover {
+      background: var(--charcoal);
+    }
+
+    .form-note {
+      font-size: 11px;
+      color: var(--stone);
+      letter-spacing: 0.04em;
+    }
+
+    .success-message {
+      display: none;
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-style: italic;
+      color: var(--charcoal);
+      padding: 1rem;
+    }
+
+    /* FOOTER */
+    footer {
+      padding: 1.5rem 3rem;
+      border-top: 0.5px solid var(--ash);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 2rem;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .footer-links a {
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--stone);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover {
+      color: var(--ink);
+    }
+
+    .footer-copy {
+      font-size: 11px;
+      color: var(--ash);
+      letter-spacing: 0.06em;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 600px) {
+      nav { padding: 1.5rem 1.5rem; }
+      main { padding: 3rem 1.5rem; }
+      footer { padding: 1.5rem; flex-direction: column; gap: 1rem; }
+      .countdown { gap: 1.5rem; }
+      .countdown-sep { display: none; }
+
+      .form-row {
+        flex-direction: column;
+        border: none;
+        gap: 0.75rem;
+      }
+
+      .form-row input[type="email"] {
+        border: 0.5px solid var(--ash);
+        padding: 0.85rem 1rem;
+      }
+
+      .form-row button {
+        padding: 0.85rem 1rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+
+    <nav>
+      <!-- Faint logo rendered as SVG text using the elegant script style -->
+      <svg class="logo-svg" viewBox="0 0 160 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Faint">
+        <text
+          x="8"
+          y="36"
+          font-family="Cormorant Garamond, Georgia, serif"
+          font-size="40"
+          font-weight="300"
+          font-style="italic"
+          fill="#1A1A18"
+          letter-spacing="-1"
+        >Faint</text>
+      </svg>
+    </nav>
+
+    <main>
+      <div class="center">
+
+        <p class="eyebrow">Coming August 1st</p>
+
+        <div class="divider-line">
+          <span class="divider-dot"></span>
+        </div>
+
+        <h1 class="headline">Modest never meant<br>invisible.</h1>
+
+        <p class="subline">
+          Elegant women's clothing designed for the woman<br>
+          who doesn't need to try.
+        </p>
+
+        <!-- Countdown -->
+        <div class="countdown" id="countdown">
+          <div class="countdown-item">
+            <span class="countdown-number" id="days">00</span>
+            <span class="countdown-label">Days</span>
+          </div>
+          <span class="countdown-sep">·</span>
+          <div class="countdown-item">
+            <span class="countdown-number" id="hours">00</span>
+            <span class="countdown-label">Hours</span>
+          </div>
+          <span class="countdown-sep">·</span>
+          <div class="countdown-item">
+            <span class="countdown-number" id="minutes">00</span>
+            <span class="countdown-label">Minutes</span>
+          </div>
+          <span class="countdown-sep">·</span>
+          <div class="countdown-item">
+            <span class="countdown-number" id="seconds">00</span>
+            <span class="countdown-label">Seconds</span>
+          </div>
+        </div>
+
+        <!-- Email capture - KIT form -->
+        <label class="form-label" for="email-input">Be first to know</label>
+        <div class="form-row" id="form-row">
+          <input
+            type="email"
+            id="email-input"
+            placeholder="your@email.com"
+            autocomplete="email"
+            aria-label="Email address"
+          />
+          <button type="button" id="submit-btn" onclick="handleSubmit()">Notify me</button>
+        </div>
+        <p class="form-note">Early access. No spam. Unsubscribe anytime.</p>
+        <p class="success-message" id="success-msg">You're on the list. We'll be in touch.</p>
+
+      </div>
+    </main>
+
+    <footer>
+      <ul class="footer-links">
+        <li><a href="mailto:wearfaint@gmail.com">Contact</a></li>
+        <li><a href="#">Instagram</a></li>
+        <li><a href="#">Pinterest</a></li>
+      </ul>
+      <p class="footer-copy">© 2026 Faint</p>
+    </footer>
+
+  </div>
+
+  <script>
+    // ── Countdown ──────────────────────────────────────────────
+    const launch = new Date('2026-08-01T00:00:00');
+
+    function pad(n) { return String(n).padStart(2, '0'); }
+
+    function tick() {
+      const now  = new Date();
+      const diff = launch - now;
+
+      if (diff <= 0) {
+        document.getElementById('countdown').innerHTML =
+          '<p style="font-family:\'Cormorant Garamond\',serif;font-style:italic;font-size:22px;color:#2C2C2A;">We\'re live.</p>';
+        return;
+      }
+
+      const d = Math.floor(diff / 86400000);
+      const h = Math.floor((diff % 86400000) / 3600000);
+      const m = Math.floor((diff % 3600000)  /   60000);
+      const s = Math.floor((diff % 60000)    /    1000);
+
+      document.getElementById('days').textContent    = pad(d);
+      document.getElementById('hours').textContent   = pad(h);
+      document.getElementById('minutes').textContent = pad(m);
+      document.getElementById('seconds').textContent = pad(s);
+    }
+
+    tick();
+    setInterval(tick, 1000);
+
+    // ── Email submit ───────────────────────────────────────────
+    // Replace KIT_FORM_URL with your actual Kit (formerly ConvertKit) form action URL
+    // Found in Kit dashboard → Forms → your form → Embed → HTML → action="..."
+    const KIT_FORM_URL = 'YOUR_KIT_FORM_ACTION_URL';
+
+    async function handleSubmit() {
+      const email = document.getElementById('email-input').value.trim();
+      const btn   = document.getElementById('submit-btn');
+
+      if (!email || !email.includes('@')) {
+        document.getElementById('email-input').focus();
+        return;
+      }
+
+      btn.textContent = '...';
+      btn.disabled = true;
+
+      try {
+        const fd = new FormData();
+        fd.append('email_address', email);
+        fd.append('api_key', 'YOUR_KIT_API_KEY'); // optional fallback
+
+        await fetch(KIT_FORM_URL, {
+          method: 'POST',
+          body: fd,
+          mode: 'no-cors',
+        });
+      } catch (_) {
+        // no-cors swallows errors — treat as success
+      }
+
+      document.getElementById('form-row').style.display  = 'none';
+      document.querySelector('.form-note').style.display = 'none';
+      document.querySelector('.form-label').style.display = 'none';
+      document.getElementById('success-msg').style.display = 'block';
+    }
+  </script>
+</body>
+</html>
