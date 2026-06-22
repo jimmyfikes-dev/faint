@@ -25,6 +25,7 @@ html, body {
   font-family: var(--font-body);
   font-weight: 300;
   -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
 }
 
 /* Divider line with dot */
@@ -47,8 +48,13 @@ html, body {
 @media (max-width: 600px) {
   nav { padding: 1.5rem !important; }
   main { padding: 3rem 1.5rem !important; }
-  footer { padding: 1.5rem !important; flex-direction: column !important; gap: 1rem !important; }
+  footer {
+    padding: 1.5rem !important;
+    flex-direction: column !important;
+    gap: 1rem !important;
+  }
 }
+
 
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important; }

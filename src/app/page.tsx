@@ -74,9 +74,7 @@ export default function ComingSoon() {
           </h1>
 
           <p style={styles.subline}>
-            Elegant women&apos;s clothing designed for the woman
-            <br />
-            who doesn&apos;t need to try.
+            Elegant women&apos;s clothing designed for the woman who doesn&apos;t need to try.
           </p>
 
           {/* Countdown */}
@@ -186,6 +184,8 @@ const styles: Record<string, React.CSSProperties> = {
     display: "grid",
     gridTemplateRows: "auto 1fr auto",
     gridTemplateColumns: "1fr",
+    overflowX: "hidden",
+    width: "100%",
   },
   nav: {
     padding: "0.5rem 3rem",
@@ -204,6 +204,8 @@ const styles: Record<string, React.CSSProperties> = {
     maxWidth: "560px",
     width: "100%",
     textAlign: "center",
+    padding: "0 1rem",
+    boxSizing: "border-box",
   },
   eyebrow: {
     fontFamily: "var(--font-body)",
@@ -243,9 +245,10 @@ const styles: Record<string, React.CSSProperties> = {
   countdown: {
     display: "flex",
     justifyContent: "center",
-    gap: "2.5rem",
+    gap: "clamp(1rem, 4vw, 2.5rem)",
     marginBottom: "3.5rem",
     alignItems: "center",
+    width: "100%",
   },
   countdownItem: {
     display: "flex",
@@ -294,7 +297,9 @@ const styles: Record<string, React.CSSProperties> = {
   },
   formRow: {
     display: "flex",
+    flexWrap: "wrap",
     maxWidth: "420px",
+    width: "100%",
     margin: "0 auto 1rem",
     border: "0.5px solid var(--ash)",
     background: "var(--warm-white)",
