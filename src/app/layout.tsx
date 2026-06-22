@@ -4,7 +4,8 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "Faint — Modest never meant invisible.",
-  description: "Faint — elegant, modest women's clothing. Launching August 1st. Join the list for early access.",
+  description:
+    "Faint — elegant, modest women's clothing. Launching August 1st. Join the list for early access.",
   openGraph: {
     title: "Faint — Modest never meant invisible.",
     description: "Elegant, modest women's clothing. Launching August 1st.",
