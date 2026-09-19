@@ -1,9 +1,8 @@
 "use client";
 
-import Image from "next/image";
 import { useEffect, useState } from "react";
 
-const LAUNCH_DATE = new Date("2026-10-01T00:00:00");
+const LAUNCH_DATE = new Date("2026-12-01T00:00:00");
 const KIT_FORM_URL = process.env.NEXT_PUBLIC_KIT_FORM_URL ?? "";
 
 function pad(n: number) {
@@ -46,22 +45,10 @@ export default function ComingSoon() {
 
   return (
     <div style={styles.page}>
-      {/* NAV */}
-      <nav style={styles.nav}>
-        <Image
-          src="/images/Faint-web.png"
-          alt="Faint"
-          width={200}
-          height={80}
-          priority
-          style={{ height: "85px", width: "auto" }}
-        />
-      </nav>
-
       {/* MAIN */}
       <main style={styles.main}>
         <div style={styles.center}>
-          <p style={styles.eyebrow}>Coming October 1st</p>
+          <p style={styles.eyebrow}>Coming December 1st</p>
 
           <div className="divider-line">
             <span style={styles.dividerDot} />
@@ -152,47 +139,17 @@ export default function ComingSoon() {
           )}
         </div>
       </main>
-
-      {/* FOOTER */}
-      <footer style={styles.footer}>
-        <ul style={styles.footerLinks}>
-          <li>
-            <a href="mailto:wearfaint@gmail.com" style={styles.footerLink}>
-              Contact
-            </a>
-          </li>
-          <li>
-            <a href="#" style={styles.footerLink}>
-              Instagram
-            </a>
-          </li>
-          <li>
-            <a href="#" style={styles.footerLink}>
-              Pinterest
-            </a>
-          </li>
-        </ul>
-        <p style={styles.footerCopy}>© 2026 Faint</p>
-      </footer>
     </div>
   );
 }
 
 const styles: Record<string, React.CSSProperties> = {
   page: {
-    minHeight: "100vh",
-    display: "grid",
-    gridTemplateRows: "auto 1fr auto",
-    gridTemplateColumns: "1fr",
+    minHeight: "100%",
+    display: "flex",
+    flexDirection: "column",
     overflowX: "hidden",
     width: "100%",
-  },
-  nav: {
-    padding: "0.5rem 3rem",
-    display: "flex",
-    justifyContent: "center",
-    alignItems: "center",
-    borderBottom: "0.5px solid var(--ash)",
   },
   main: {
     display: "flex",
@@ -342,32 +299,5 @@ const styles: Record<string, React.CSSProperties> = {
     fontStyle: "italic",
     color: "var(--charcoal)",
     padding: "1rem",
-  },
-  footer: {
-    padding: "1.5rem 3rem",
-    borderTop: "0.5px solid var(--ash)",
-    display: "flex",
-    justifyContent: "center",
-    alignItems: "center",
-    gap: "2rem",
-  },
-  footerLinks: {
-    display: "flex",
-    gap: "2rem",
-    listStyle: "none",
-  },
-  footerLink: {
-    fontSize: "11px",
-    fontWeight: 400,
-    letterSpacing: "0.1em",
-    textTransform: "uppercase",
-    color: "var(--stone)",
-    textDecoration: "none",
-    transition: "color 0.2s",
-  },
-  footerCopy: {
-    fontSize: "11px",
-    color: "var(--ash)",
-    letterSpacing: "0.06em",
   },
 };
