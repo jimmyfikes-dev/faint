@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 
-const LAUNCH_DATE = new Date("2026-12-01T00:00:00");
+const LAUNCH_DATE = new Date("2027-01-01T00:00:00");
 const KIT_FORM_URL = process.env.NEXT_PUBLIC_KIT_FORM_URL ?? "";
 
 function pad(n: number) {
@@ -48,7 +48,7 @@ export default function ComingSoon() {
       {/* MAIN */}
       <main style={styles.main}>
         <div style={styles.center}>
-          <p style={styles.eyebrow}>Coming December 1st</p>
+          <p style={styles.eyebrow}>Coming January 1st</p>
 
           <div className="divider-line">
             <span style={styles.dividerDot} />
